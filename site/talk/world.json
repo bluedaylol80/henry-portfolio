@@ -2,7 +2,7 @@
   "version": 1,
   "start": "hello",
   "more": "more",
-  "log_endpoint": "",
+  "log_endpoint": "https://script.google.com/macros/s/AKfycbyB06SOjcGJhFFK6Fxore-G3_dGAD4ieLOTbX6Y6CJ0iFpe1gEMvHlz4ZLupAcRvvtekA/exec",
   "ui": {
     "title": {
       "text": "Henry Lim (임현택): 질문으로 둘러보기",
