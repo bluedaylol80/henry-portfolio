@@ -157,68 +157,111 @@
       ],
       "chips": [
         {
-          "id": "live",
+          "id": "live_plan",
           "label": {
-            "text": "라이브 서비스 운영",
+            "text": "라이브 서비스 기획",
             "draft": true
           },
-          "to": "rec_live"
+          "to": "rec_live_plan"
         },
         {
-          "id": "biz",
+          "id": "plan_director",
+          "label": {
+            "text": "기획 디렉터",
+            "draft": true
+          },
+          "to": "rec_plan_director"
+        },
+        {
+          "id": "planner",
+          "label": {
+            "text": "기획자",
+            "draft": true
+          },
+          "to": "rec_planner"
+        },
+        {
+          "id": "biz_pm",
           "label": {
             "text": "사업 PM",
             "draft": true
           },
-          "to": "rec_biz"
+          "to": "rec_biz_pm"
         },
         {
-          "id": "dir",
+          "id": "dev_pm",
           "label": {
-            "text": "디렉터",
+            "text": "개발 PM",
             "draft": true
           },
-          "to": "rec_dir"
+          "to": "rec_dev_pm"
         }
       ]
     },
-    "rec_live": {
+    "rec_live_plan": {
       "type": "show",
       "say": [
         {
-          "text": "라이브 서비스 운영이라면 이 두 케이스가 가까워요.",
+          "text": "라이브 서비스 기획은 달콤소프트에서 맡았어요.",
           "draft": true
         }
       ],
       "cards": [
-        "case1",
-        "case3"
+        "co_dalcom"
       ]
     },
-    "rec_biz": {
+    "rec_plan_director": {
       "type": "show",
       "say": [
         {
-          "text": "사업 PM이라면 이 두 케이스를 먼저 보시면 좋아요.",
+          "text": "기획 디렉터 경력은 달콤소프트예요.",
           "draft": true
         }
       ],
       "cards": [
-        "case2",
-        "case3"
+        "co_dalcom"
       ]
     },
-    "rec_dir": {
+    "rec_planner": {
       "type": "show",
       "say": [
         {
-          "text": "디렉터 역할이라면 이 두 케이스가 맞을 거예요.",
+          "text": "기획자 경력은 이 두 회사예요.",
           "draft": true
         }
       ],
       "cards": [
-        "case1",
-        "org"
+        "co_dalcom",
+        "co_neowiz"
+      ]
+    },
+    "rec_biz_pm": {
+      "type": "show",
+      "say": [
+        {
+          "text": "사업 PM 경력은 이 네 회사예요.",
+          "draft": true
+        }
+      ],
+      "cards": [
+        "co_nexon",
+        "co_wonder",
+        "co_skypeople",
+        "co_softnyx"
+      ]
+    },
+    "rec_dev_pm": {
+      "type": "show",
+      "say": [
+        {
+          "text": "개발 PM 경력은 이 세 회사예요.",
+          "draft": true
+        }
+      ],
+      "cards": [
+        "co_netmarble",
+        "co_neptune",
+        "co_wonder"
       ]
     },
     "show_team": {
@@ -902,6 +945,207 @@
           }
         ]
       }
+    },
+    "co_dalcom": {
+      "src": "경력(#career) 01 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.dalcom, 부연은 대표 레퍼런스(#works) 카드 dalcom",
+      "meta": "라이브기획팀 팀장, 라이브 디렉터, 2024.10 – 2026.07",
+      "title": "달콤소프트",
+      "text": [
+        "SuperStar 시리즈 11종 앱 서비스 총괄 (K-pop IP)",
+        "서비스 방향성 제시(2025 라이브 사업 계획과 2026 상반기 방향성) → 개발 마일스톤 관리와 지표 기반 Live-ops → 인게임 시스템 개편과 업무 프로세스 개선 → 담당 타이틀 매출 172억 기여(2024.10 – 2026.06)"
+      ],
+      "links": [
+        {
+          "label": "2025 라이브 사업 계획",
+          "href": "https://limhenry.notion.site/3ea59de7280481fa8ce7c7d31329890a"
+        },
+        {
+          "label": "2026 상반기 방향성",
+          "href": "https://limhenry.notion.site/3c959de728048034ba6bd2f6fdf31008"
+        },
+        {
+          "label": "사용자 조사 기반 웹 이벤트 적용",
+          "href": "https://limhenry.notion.site/3d559de7280481dba20ee12a62cb7d69"
+        }
+      ],
+      "more": {
+        "title": "숫자로 증명한 프로젝트별 대표 레퍼런스",
+        "rows": [
+          [
+            "멀티 타이틀 라이브 서비스와 사용자 기반 제품 개선",
+            "담당 타이틀이 11개에서 7개로 변경되는 기간에 라이브 기획과 개발 마일스톤을 관리했습니다. 만족도 조사 결과를 2026년 제품 방향성 제안과 웹뷰와 꾸미기 이벤트 프로토타입으로 구체화했고, 두 프로토타입 모두 실제 출시로 이어졌습니다. 재직 기간 담당 타이틀 매출 172억(IAP+IAA)에 기여했습니다."
+          ]
+        ]
+      }
+    },
+    "co_wonder": {
+      "src": "경력(#career) 02 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.wonderpeople, 부연은 대표 레퍼런스(#works) 카드 nightwalker, superpeople",
+      "meta": "사업팀 파트장, 2022.02 – 2024.04",
+      "title": "원더피플/에이스톰",
+      "text": [
+        "나이트워커, 슈퍼피플",
+        "나이트워커 신규 33만+, DAU 6.4만, D+1 52~56% / 슈퍼피플(스팀 중국) 런칭, 라이브 서비스, 운영 지표 분석, 경영기획실 보고, 중국 신규 56만+, 중국 DAU 피크 7.1만 / 리크루트 개선: 원티드 콜라보와 PR 영상"
+      ],
+      "links": [
+        {
+          "label": "조직 관리 (수습 평가안)",
+          "href": "https://limhenry.notion.site/f1fa5736d25f4b3798fa3849a66d5863"
+        },
+        {
+          "label": "원더피플 x 원티드 콜라보 기획",
+          "href": "https://limhenry.notion.site/509a5cd4e8e44f1c907ec1cfabb87855"
+        },
+        {
+          "label": "NARAKA 성공요인 분석(타사 벤치마크)",
+          "href": "https://limhenry.notion.site/f5342b17ebb049debf98ff5478f0b01a"
+        }
+      ],
+      "more": {
+        "title": "숫자로 증명한 프로젝트별 대표 레퍼런스",
+        "rows": [
+          [
+            "나이트워커",
+            "한국 신규 33만+, DAU 피크 6.4만, D+1 리텐션 52~56%(업데이트별 코호트)."
+          ],
+          [
+            "슈퍼피플",
+            "스팀 중국 서비스의 Live-ops를 맡아 Douyu와 KOOK 채널 운영, 스트리밍 이벤트, VOC 수집, 지표 분석과 경영 보고까지 이어 갔습니다."
+          ]
+        ]
+      }
+    },
+    "co_neowiz": {
+      "src": "경력(#career) 03 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.neowiz. #works 카드 없음",
+      "meta": "스노우볼 스튜디오 기획 팀장, 2021.02 – 2021.10",
+      "title": "네오위즈",
+      "text": [
+        "마스터 오브 나이츠",
+        "기획 팀장, 알파와 베타 기반 시스템 신규 10종과 개편 8종 기획, 개발 마일스톤 관리, 기획팀 채용"
+      ],
+      "links": [
+        {
+          "label": "친구 시스템 기획",
+          "href": "https://limhenry.notion.site/13f2864c7af74918b5a956367ddfdcb6"
+        },
+        {
+          "label": "상점 시스템 개편 기획",
+          "href": "https://limhenry.notion.site/7298379e8a254d63b64747242afe60ff"
+        },
+        {
+          "label": "밸런스 기획",
+          "href": "https://limhenry.notion.site/34f448cf443b415181d7d8fe05f2d7b0"
+        }
+      ]
+    },
+    "co_skypeople": {
+      "src": "경력(#career) 04 행(row-note, row-sub, row-impact), 부연은 대표 레퍼런스(#works) 카드 fivestars. CAREER_LINKS 없음",
+      "meta": "사업팀 팀장, 2020.07 – 2021.02",
+      "title": "스카이피플",
+      "text": [
+        "Five Stars",
+        "사업과 운영 조직 세팅, 리크루트 후 런칭과 라이브: 사전 예약 20만, 신규 28만+, 매출 24억"
+      ],
+      "more": {
+        "title": "숫자로 증명한 프로젝트별 대표 레퍼런스",
+        "rows": [
+          [
+            "Five Stars",
+            "한국 구글 매출 46위, 원스토어 28위. 신규 28만+, DAU 피크 4.4만, 매출 24억."
+          ]
+        ]
+      }
+    },
+    "co_neptune": {
+      "src": "경력(#career) 05 행(row-note, row-sub, row-impact), 부연은 대표 레퍼런스(#works) 카드 nanakage. CAREER_LINKS 없음",
+      "meta": "스튜디오 개발PM, 2019.10 – 2020.04",
+      "title": "넵튠 레전드",
+      "text": [
+        "Shadow Seven",
+        "콘텐츠 순환, BM, 트래킹 시스템 기획, 7개국 소프트런칭 → 그랜드런칭, 구글 평점 일본 3.29 → 글로벌 4.4"
+      ],
+      "more": {
+        "title": "숫자로 증명한 프로젝트별 대표 레퍼런스",
+        "rows": [
+          [
+            "Shadow Seven",
+            "개발PM으로 콘텐츠 순환, BM, 트래킹 등 핵심 시스템을 기획하고, 7개국 소프트런칭에서 한국, 미국, 대만 그랜드런칭까지 이끌었습니다."
+          ]
+        ]
+      }
+    },
+    "co_nexon": {
+      "src": "경력(#career) 06 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.nexon, 부연은 대표 레퍼런스(#works) 카드 lyn, chaos",
+      "meta": "모바일사업실 팀장, 2015.07 – 2019.10",
+      "title": "넥슨 코리아",
+      "text": [
+        "린: 더 라이트브링어, 런닝맨 히어로즈, 드래곤네스트2, 카오스크로니클, 영웅의 군단 글로벌",
+        "린 매출 183억, 양대 마켓 3위 / 카오스크로니클 98억, 7위, 피처드 / 영웅의 군단 메인 PM, 매출 5배"
+      ],
+      "links": [
+        {
+          "label": "주요 이슈 지표 분석",
+          "href": "https://limhenry.notion.site/c2899733fed94b618af970a0796a7e6c"
+        },
+        {
+          "label": "프로젝트별 포스트모템",
+          "href": "https://limhenry.notion.site/271affb46a12423bbb26dd3cdc183ae0"
+        },
+        {
+          "label": "마일스톤 협의",
+          "href": "https://limhenry.notion.site/9a16f26d31cf438482942ce4baa00001"
+        }
+      ],
+      "more": {
+        "title": "숫자로 증명한 프로젝트별 대표 레퍼런스",
+        "rows": [
+          [
+            "린",
+            "앱스토어와 구글 매출 3위. 매출 183억."
+          ],
+          [
+            "카오스크로니클",
+            "한국 앱스토어 매출 7위, 구글 23위. 매출 98억(서비스 기간 누적), iOS와 구글 피처드. 5개국 소프트런칭 후 글로벌."
+          ]
+        ]
+      }
+    },
+    "co_netmarble": {
+      "src": "경력(#career) 07 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.netmarble. #works 카드 없음",
+      "meta": "KON 스튜디오 사업PM, 2015.03 – 2015.07",
+      "title": "넷마블 블루",
+      "text": [
+        "KON",
+        "KON 튜토리얼 플로우 기획과 경쟁 타이틀 분석으로 런칭 기반 작업"
+      ],
+      "links": [
+        {
+          "label": "튜토리얼 Flow 기획",
+          "href": "https://limhenry.notion.site/47f569402610444e90b6944e84a2d235"
+        }
+      ]
+    },
+    "co_softnyx": {
+      "src": "경력(#career) 08 행(row-note, row-sub, row-impact), 링크는 CAREER_LINKS.softnyx. #works 카드 없음",
+      "meta": "전략사업팀 사업PM, 2011.07 – 2015.02",
+      "title": "소프트닉스",
+      "text": [
+        "NTD, 라키온2, 그랑에이지",
+        "NTD 사내 테스트 2, FGI 4, FGT 2 설계, 5개 타이틀 유료화 분석, 남미 런칭 준비"
+      ],
+      "links": [
+        {
+          "label": "Focus Group Interview & Test",
+          "href": "https://limhenry.notion.site/32d0763c70714ce6af760a2312657da7"
+        },
+        {
+          "label": "유료화 타이틀 분석",
+          "href": "https://limhenry.notion.site/cd308df4eafa4e66868de83e459fcdde"
+        },
+        {
+          "label": "2013~2014 게임 시장 현황 분석",
+          "href": "https://limhenry.notion.site/98d467b255b34ee1a4942ae49d12f121"
+        }
+      ]
     }
   },
   "job": "job"
