@@ -4,7 +4,7 @@
    - 값은 전부 문자열 + 일반 텍스트 서식(@)으로 넣어 날짜, 숫자 자동 변환을 막는다
    - 칸마다 500자 상한, 수식으로 읽힐 첫 글자(= + - @)는 앞에 ' 를 붙인다
    - site 값이 허용 목록에 있을 때만 기록한다 */
-var FIELDS = ['ts', 'site', 'session', 'seq', 'type', 'node', 'answer', 'path', 'entry', 'role', 'ref', 'lang', 'vw', 'mobile'];
+var FIELDS = ['ts', 'site', 'session', 'seq', 'type', 'node', 'answer', 'path', 'entry', 'role', 'ref', 'lang', 'vw', 'mobile', 'page'];
 var SITES = ['portfolio', 'nomadloglab'];
 var SHEET = 'log';
 var MAX = 500;

@@ -3,7 +3,7 @@
    ?debug=1 이면 보낼 줄을 화면 아래 칸에 차례로 보여 준다. 어떤 실패도 화면 동작을 막지 않는다. */
 (() => {
   const LIVE_HOST = 'bluedaylol80.github.io';
-  const FIELDS = ['ts', 'site', 'session', 'seq', 'type', 'node', 'answer', 'path', 'entry', 'role', 'ref', 'lang', 'vw', 'mobile'];
+  const FIELDS = ['ts', 'site', 'session', 'seq', 'type', 'node', 'answer', 'path', 'entry', 'role', 'ref', 'lang', 'vw', 'mobile', 'page'];
   const store = (() => { try { return sessionStorage; } catch { return null; } })();
   const get = k => store?.getItem(k) ?? null;
   const put = (k, v) => { try { store?.setItem(k, v); } catch {} };
@@ -29,7 +29,7 @@
       put('talk_seq', String(seq));
       const c = ctx();
       const rec = { ts: new Date().toISOString(), site: 'portfolio', session, seq, type, node, answer,
-        path: c.path, entry: c.entry, role: c.role, ref, lang: navigator.language || '', vw: innerWidth, mobile };
+        path: c.path, entry: c.entry, role: c.role, ref, lang: navigator.language || '', vw: innerWidth, mobile, page: location.pathname };
       const line = JSON.stringify(rec, FIELDS);
       if (panel) { const li = document.createElement('li'); li.textContent = line; panel.append(li); li.scrollIntoView?.({ block: 'nearest' }); }
       if (!endpoint || location.hostname !== LIVE_HOST) { console.debug('[talk-log]', line); return; }
