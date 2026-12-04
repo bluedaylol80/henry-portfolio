@@ -38,6 +38,16 @@ p,dd,li{text-wrap:pretty}
 .tk-brand{display:inline-flex;align-items:center;gap:.4rem;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .tk-brand .ic{color:var(--accent);font-size:1rem}
 .tk-brand small{font-size:.75rem;font-weight:500;color:rgba(17,17,17,.55)}
+/* 언어 전환 — 홈 머리 줄의 .lang과 같은 모양 */
+.lang{display:inline-flex;align-items:center;border:1px solid rgba(17,17,17,.18);border-radius:var(--r-pill);
+  padding:.35rem .7rem;font-size:.75rem;font-weight:500;letter-spacing:.04em;color:rgba(17,17,17,.72);
+  transition:border-color .3s var(--e-soft),color .3s var(--e-soft)}
+.lang:focus-visible{border-color:rgba(17,17,17,.5);color:var(--fg)}
+@media (hover:hover) and (pointer:fine){.lang:hover{border-color:rgba(17,17,17,.5);color:var(--fg)}}
+.tk-bar .lang{margin-left:auto}
+/* 좁은 폭: 위 단 이름과 언어 전환, 아래 단 「직전 질문으로」「처음부터」 */
+@media (max-width:639px){.tk-bar-in{flex-wrap:wrap;row-gap:.5rem}.tk-bar .tk-ctl{flex-basis:100%}
+  .tk-main .tk-turn,.tk-main .tk-more{scroll-margin-top:7.5rem !important}}   /* 두 단 머리 줄 높이만큼(.tk-more는 talk.js가 인라인 5rem) */
 
 .tk-main{flex:1;padding-block:3rem 2rem}
 @media (min-width:640px){.tk-main{padding-block:5rem 3rem}}

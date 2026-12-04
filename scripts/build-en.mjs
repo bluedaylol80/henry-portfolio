@@ -10,6 +10,9 @@
  *  - 사전에 없는 key, 또는 원문을 못 찾으면 빌드를 실패시킨다(무음 KO 잔존 금지).
  *  - 마지막에 한글 잔존 검사를 한 번 더 돌린다.
  *
+ * 대화형 봇: 홈의 talk/home.js는 EN 사본에도 그대로 들어간다(경로만 ../talk/, 봇 문구는 world.json en).
+ * /talk/ 페이지의 EN 사본 site/en/talk/index.html도 여기서 만든다(7번).
+ *
  * 의존성 추가 없음 — 설치된 HTML 파서가 없어 문자열 처리로만 한다.
  * Usage: node scripts/build-en.mjs
  */
@@ -29,15 +32,6 @@ const fail = (msg) => { console.error('빌드 실패: ' + msg); process.exit(1) 
 
 const dict = JSON.parse(readFileSync(DICT, 'utf8'))
 let html = readFileSync(SRC, 'utf8')
-
-/* ---------- 0. 국문 전용 구간 빼기: 홈의 대화형 봇 버튼(talk/home.js)은 EN 사본에 넣지 않는다 ---------- */
-{
-  const a = '<!-- talk-home -->', b = '<!-- /talk-home -->'
-  if (html.split(a).length !== 2 || html.split(b).length !== 2) fail('talk-home 구간 표시가 1쌍이 아니다')
-  const i = html.indexOf(a), j = html.indexOf(b) + b.length
-  if (j < i) fail('talk-home 구간 순서가 뒤집혔다')
-  html = html.slice(0, i) + html.slice(j).replace(/^\r?\n/, '')
-}
 
 /* ---------- 1. data-i18n 요소: 요소 범위 안에서만 치환 ----------
    태그 매칭은 정규식 없이 indexOf로만 훑는다(중첩 같은 이름 태그를 깊이로 센다). */
@@ -192,7 +186,7 @@ for (const [line, times] of [["h.textContent = '주요 케이스 (Notion)';", 1]
 
 /* ---------- 4. 상대 경로 → ../ (en/ 하위로 한 단계 들어간다) ---------- */
 for (const attr of ['href="', 'src="', 'content="']) {
-  for (const p of ['works/', 'media/', 'demo/', 'evidence/', 'deck/', 'og.png', 'favicon']) {
+  for (const p of ['works/', 'media/', 'demo/', 'evidence/', 'deck/', 'talk/', 'og.png', 'favicon']) {
     html = html.split(attr + p).join(attr + '../' + p)
   }
 }
@@ -267,3 +261,31 @@ mkdirSync(OUT_DIR, { recursive: true })
 writeFileSync(OUT, html, 'utf8')
 console.log('생성: ' + OUT)
 console.log('  텍스트 ' + replaced + '곳 · 속성 ' + attrReplaced + '건 · 스크립트 ' + scriptReplaced + '건 · 한글 잔존 0')
+
+/* ---------- 7. /talk/ 페이지 EN 사본: site/talk/index.html → site/en/talk/index.html ----------
+   문답 내용은 talk.js가 html lang="en"을 보고 world.json en 값으로 그린다. 여기서는 정적 글자와 경로만 바꾼다.
+   글자는 world.json en(봇 문구 정본)과 en.json page 규칙(이름 괄호 빼기)을 따른다. */
+{
+  const W = JSON.parse(readFileSync('site/talk/world.json', 'utf8'))
+  const enOf = ko => { const v = W.en[ko]; if (!v) fail('world.json en에 없다: ' + JSON.stringify(ko)); return v }
+  let t = readFileSync('site/talk/index.html', 'utf8')
+  const rep = (a, b, n = 1) => {
+    const c = t.split(a).length - 1
+    if (c !== n) fail('talk 페이지 치환 대상이 ' + n + '건이 아니라 ' + c + '건: ' + JSON.stringify(a.slice(0, 60)))
+    t = t.split(a).join(b)
+  }
+  rep('<html lang="ko"', '<html lang="en"')
+  rep('<title>' + W.ui.title.text + '</title>', '<title>' + enOf(W.ui.title.text) + '</title>')
+  rep(' <small>(임현택)</small>', '')
+  rep('aria-label="' + W.ui.log_label.text + '"', 'aria-label="' + enOf(W.ui.log_label.text) + '"')
+  rep('>' + W.ui.full.text + '<', '>' + enOf(W.ui.full.text) + '<')
+  for (const f of ['talk.css', 'talk-ui.css']) rep('href="' + f + '"', 'href="../../talk/' + f + '"')
+  for (const f of ['log.js', 'talk.js']) rep('src="' + f + '"', 'src="../../talk/' + f + '"')
+  rep('data-lang-link href="../en/talk/" hreflang="en" lang="en" aria-label="Switch to English" data-kind="lang_en"><span>EN<',
+      'data-lang-link href="../../talk/" hreflang="ko" lang="ko" aria-label="한국어로 전환" data-kind="lang_ko"><span>KO<')
+  const left = [...stripComments(t).matchAll(/[가-힣][^<>"']{0,40}/g)].map((m) => m[0]).filter((s) => !ALLOW_KO.some((a) => s.indexOf(a) === 0))
+  if (left.length) fail('EN talk 페이지에 한글이 ' + left.length + '건 남았다: ' + [...new Set(left)].slice(0, 8).join(' | '))
+  mkdirSync(OUT_DIR + '/talk', { recursive: true })
+  writeFileSync(OUT_DIR + '/talk/index.html', t, 'utf8')
+  console.log('생성: ' + OUT_DIR + '/talk/index.html (한글 잔존 0)')
+}

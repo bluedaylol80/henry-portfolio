@@ -1,4 +1,4 @@
-/* 국문 홈의 첫 화면 선택 상자, 떠 있는 「채팅으로 묻기」 버튼과 창, 말풍선 — talk/home.js가 붙인다.
+/* 홈(국문, 영문)의 첫 화면 선택 상자, 떠 있는 「채팅으로 묻기」 버튼과 창, 말풍선 — talk/home.js가 붙인다.
    토큰은 홈의 :root(--ink, --line, --surface, --r-*)를 그대로 쓴다. 창 안 문답 부품은 talk-ui.css.
    창 크기는 블로그 봇의 글 화면 창(폭 360, 아래에서 열림)을 따랐다. */
 .tkh{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px}
@@ -19,7 +19,10 @@
 .tkh-panel.tk-in{animation:tkh-up .45s var(--e-rise) both}
 @keyframes tkh-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tkh-panel.tk-in{animation:none}.tkh-pill{transition:none}.tkh-pill:hover{transform:none}}
-.tkh-head{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+/* 머리 줄 두 단: 제목, 언어 전환, X / 아래 단에 「직전 질문으로」「처음부터」(창 폭 360에서 영문도 한 줄에 들어가게) */
+.tkh-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.tkh-head .tk-ctl{flex-basis:100%}
+.tkh-lang{flex:none}
 .tkh-title{flex:1;min-width:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(17,17,17,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkh-head .tk-btn{font-size:12px;padding:6px 10px}
 .tkh-x{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-pill);border:1px solid var(--line);font-size:16px;line-height:1}
@@ -44,6 +47,8 @@
   width:min(26rem,calc(100vw - 40px));box-shadow:0 24px 64px rgba(10,10,10,.22);animation:tkh-up .45s var(--e-rise) both}
 .tkh-gate::backdrop{background:rgba(10,10,10,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tkh-gate-in{padding:2rem 1.75rem 1.75rem}
+.tkh-gate-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.tkh-gate-top .tkh-lang{margin-top:.125rem}
 .tkh-gate-t{font-size:1.25rem;font-weight:600;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
 .tkh-gate-btns{margin-top:1.5rem;display:flex;flex-direction:column;gap:.625rem}
 .tkh-gate .pill{display:block;width:100%}
