@@ -20,6 +20,10 @@
       "text": "조금 더 설명해 주세요",
       "draft": true
     },
+    "jump": {
+      "text": "사이트에서 이 부분 보기",
+      "draft": true
+    },
     "you": {
       "text": "내 답",
       "draft": true

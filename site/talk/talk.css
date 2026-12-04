@@ -38,90 +38,17 @@ p,dd,li{text-wrap:pretty}
 .tk-brand{display:inline-flex;align-items:center;gap:.4rem;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .tk-brand .ic{color:var(--accent);font-size:1rem}
 .tk-brand small{font-size:.75rem;font-weight:500;color:rgba(17,17,17,.55)}
-.tk-ctl{display:flex;gap:.375rem}
-.tk-btn{border:1px solid var(--line);border-radius:var(--r-pill);padding:.4rem .8rem;font-size:.75rem;line-height:1.2;color:rgba(17,17,17,.72);white-space:nowrap;
-  transition:border-color .3s var(--e-soft),color .3s var(--e-soft)}
-.tk-btn:disabled{opacity:.4;cursor:default}
-@media (hover:hover) and (pointer:fine){.tk-btn:not(:disabled):hover{border-color:rgba(17,17,17,.5);color:var(--fg)}}
 
 .tk-main{flex:1;padding-block:3rem 2rem}
 @media (min-width:640px){.tk-main{padding-block:5rem 3rem}}
-.tk-log{display:flex;flex-direction:column;gap:2.25rem}
-.tk-turn{scroll-margin-top:5rem}
-
-/* 등장 — 사이트의 data-reveal과 같은 곡선. 모션 줄이기면 즉시 */
-.tk-in{animation:tk-rise .7s var(--e-rise) both}
-@keyframes tk-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tk-in{animation:none}}
-
-/* 사이트의 말 — 말풍선이 아니라 문단. 질문은 h2 결의 큰 글씨 */
-.tk-say{font-size:1.0625rem;line-height:1.6;color:rgba(17,17,17,.72)}
-.tk-say + .tk-say{margin-top:.25rem}
-.tk-say.is-q{margin-top:.25rem;font-size:1.5rem;font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
-@media (min-width:640px){.tk-say.is-q{font-size:2rem}}
-/* 첫 화면의 히어로 문장과 연도 줄 — 누구의 무엇인지 먼저 보이게(사이트 표기 그대로) */
-.tk-say.is-lead{margin-top:1rem;font-size:1.25rem;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--fg);text-wrap:balance}
-@media (min-width:640px){.tk-say.is-lead{font-size:1.625rem}}
-.tk-say.is-meta{margin-top:.5rem;font-size:.8125rem;font-weight:500;letter-spacing:.02em;color:rgba(17,17,17,.55)}
-.tk-say.is-meta + .is-q{margin-top:2rem}
-
-/* 답 칩 — 사이트의 .row-case 결 */
-.tk-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
-.tk-chip{display:inline-flex;align-items:center;border:1px solid rgba(17,17,17,.18);border-radius:var(--r-pill);
-  padding:.6rem 1rem;font-size:.875rem;line-height:1.3;color:var(--fg);background:var(--bg);text-align:left;max-width:100%;
-  transition:border-color .3s var(--e-soft),background-color .3s var(--e-soft),color .3s var(--e-soft),transform .38s var(--e-hover)}
-.tk-chip:focus-visible{border-color:var(--ink);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.tk-chip:hover{border-color:var(--ink);transform:translateY(-1px)}}
-.tk-chip--soft{border-color:var(--line);color:rgba(17,17,17,.62);background:var(--surface)}
-
-/* 고른 답 — 오른쪽 말풍선 대신 작은 꼬리표가 붙은 한 줄 */
-.tk-ans{margin-top:1rem;display:flex;align-items:baseline;gap:.625rem;font-size:.9375rem;font-weight:500}
-.tk-ans b{flex:none;font-size:.6875rem;font-weight:500;letter-spacing:.02em;color:rgba(17,17,17,.5);
-  border:1px solid var(--line);border-radius:var(--r-pill);padding:.15rem .5rem}
-
-/* 내용 카드 — 사이트 .case 종이 카드 톤 */
-.tk-cards{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
-.tk-card{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);padding:1.75rem 1.5rem;min-width:0}
-@media (min-width:640px){.tk-card{padding:2rem}}
-.tk-meta{font-size:.75rem;letter-spacing:.02em;color:rgba(17,17,17,.55)}
-.tk-title{margin-top:.5rem;font-size:1.25rem;font-weight:600;line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
-.tk-text{margin-top:.875rem;font-size:.9375rem;line-height:1.65;color:rgba(17,17,17,.78)}
-.tk-rows{margin-top:1rem;display:flex;flex-direction:column;gap:.625rem}
-.tk-rows>div{display:grid;grid-template-columns:1fr;gap:.125rem}
-@media (min-width:640px){.tk-rows>div{grid-template-columns:7.5rem 1fr;gap:1rem;align-items:baseline}}
-.tk-rows dt{font-size:.8125rem;font-weight:600;letter-spacing:.01em;color:rgba(17,17,17,.62)}
-.tk-rows dd{font-size:.9375rem;line-height:1.6;color:rgba(17,17,17,.8);overflow-wrap:anywhere}
-.tk-tags{margin-top:1.125rem;display:flex;flex-wrap:wrap;gap:.5rem}
-.tk-tags span{display:inline-flex;border:1px solid rgba(17,17,17,.18);border-radius:var(--r-pill);padding:.35rem .75rem;font-size:.6875rem;line-height:1.2;color:rgba(17,17,17,.62)}
-.tk-tags span:first-child{border-color:var(--ink);background:var(--ink);color:#fff}
-.tk-fig{margin-top:1.25rem}
-.tk-fig img{width:100%;max-width:15rem;height:auto;border-radius:var(--r-card-sm);background:var(--surface-2)}
-.tk-fig figcaption{margin-top:.5rem;font-size:.75rem;line-height:1.5;color:rgba(17,17,17,.55)}
-.tk-links{margin-top:1.125rem;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-size:.875rem}
-.tk-links a{display:inline-flex;align-items:center;gap:.35rem;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(17,17,17,.25)}
-.tk-links a .ic{font-size:.75em;opacity:.6}
-.tk-links a:focus-visible{outline-offset:4px;border-radius:4px}
-@media (hover:hover) and (pointer:fine){.tk-links a:hover{text-decoration-color:var(--ink)}}
-
-/* 부연설명 한 단계 — 카드 안에서 선 아래로 펼친다 */
-.tk-more-go{margin-top:1.25rem}
-.tk-more{margin-top:1.25rem;border-top:1px solid var(--surface-2);padding-top:1.125rem}
-.tk-more[hidden]{display:none}
-.tk-more-t{font-size:.875rem;font-weight:600;color:rgba(17,17,17,.72)}
-.tk-more .tk-rows{margin-top:.75rem}
-.tk-more .tk-rows dd,.tk-more .tk-text{font-size:.875rem}
 
 /* 맺음 — 연락과 원래 포트폴리오 */
 .tk-end{display:flex;flex-wrap:wrap;gap:.75rem;padding-block:1.5rem 3.5rem;border-top:1px solid var(--line)}
 .tk-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-pill);padding:.875rem 1.5rem;font-size:.875rem;font-weight:500;
   transition:transform .38s var(--e-hover),border-color .3s var(--e-soft)}
-.tk-notice{flex-basis:100%;margin-top:.5rem;font-size:.6875rem;line-height:1.5;color:rgba(17,17,17,.5)}
 .tk-pill--dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .tk-pill:focus-visible{outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.tk-pill:hover{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.tk-chip,.tk-pill{transition:none}.tk-chip:hover,.tk-pill:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.tk-pill{transition:none}.tk-pill:hover{transform:none}}
 
-/* ?debug=1 — 보낼 로그 줄을 차례로 보여 주는 칸(방문자 화면에는 없다) */
-.tk-debug{width:100%;max-width:46rem;margin:0 auto 2rem;padding:1rem 1.25rem;max-height:22rem;overflow:auto;
-  background:var(--ink);color:#e9e9e9;border-radius:var(--r-control);font:11px/1.5 ui-monospace,Consolas,monospace;counter-reset:dl}
-.tk-debug li{padding-block:.35rem;border-bottom:1px solid rgba(255,255,255,.12);overflow-wrap:anywhere;word-break:break-all}
+/* 문답 부품(질문, 칩, 카드, 부연)은 talk-ui.css */

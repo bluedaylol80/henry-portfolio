@@ -1,0 +1,55 @@
+/* 국문 홈의 떠 있는 「질문으로 둘러보기」 버튼과 창 — talk/home.js가 붙인다.
+   토큰은 홈의 :root(--ink, --line, --surface, --r-*)를 그대로 쓴다. 창 안 문답 부품은 talk-ui.css.
+   창 크기는 블로그 봇의 글 화면 창(폭 360, 아래에서 열림)을 따랐다. */
+.tkh{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px}
+.tkh [hidden]{display:none !important}   /* 홈에는 전역 [hidden] 규칙이 없어 .tk-chips{display:flex}가 이긴다 */
+.tkh-pill{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 18px;border-radius:var(--r-pill);
+  background:var(--ink);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(10,10,10,.18);transition:transform .38s var(--e-hover)}
+.tkh-pill .ic{width:14px;height:14px;color:var(--accent-from)}
+.tkh-hide{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--bg);
+  border:1px solid var(--line);color:rgba(17,17,17,.62);font-size:16px;line-height:1}
+.tkh.is-open .tkh-pill,.tkh.is-open .tkh-hide{display:none}
+@media (hover:hover) and (pointer:fine){.tkh-pill:hover{transform:translateY(-2px)}}
+.tkh-pill:focus-visible,.tkh-hide:focus-visible,.tkh-x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.tkh-panel{position:fixed;right:16px;bottom:16px;z-index:100;width:min(360px,calc(100vw - 32px));height:min(600px,calc(100dvh - 32px));
+  display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card-sm);
+  box-shadow:0 18px 48px rgba(10,10,10,.18);overflow:clip}   /* hidden이면 안쪽 scrollIntoView가 창 자체를 밀어 올린다 */
+.tkh-panel[hidden]{display:none}
+.tkh-panel.tk-in{animation:tkh-up .45s var(--e-rise) both}
+@keyframes tkh-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tkh-panel.tk-in{animation:none}.tkh-pill{transition:none}.tkh-pill:hover{transform:none}}
+.tkh-head{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+.tkh-title{flex:1;min-width:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(17,17,17,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkh-head .tk-btn{font-size:12px;padding:6px 10px}
+.tkh-x{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-pill);border:1px solid var(--line);font-size:16px;line-height:1}
+.tkh-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px}
+.tkh-foot{padding:8px 16px 12px;border-top:1px solid var(--line)}
+.tkh-foot .tk-notice{margin:0;font-size:11px}
+
+/* 좁은 창에 맞춘 문답 부품 크기 — 창 폭은 화면 폭과 무관하게 360 안팎이라 px로 고정 */
+.tkh .tk-log{gap:24px;list-style:none;padding:0}   /* 홈에는 ol 목록 기호를 끄는 전역 규칙이 없다 */
+.tkh .tk-turn{scroll-margin-top:8px}
+.tkh .tk-say{font-size:14px}
+.tkh .tk-say.is-q{font-size:18px}
+.tkh .tk-say.is-lead{margin-top:10px;font-size:16px}
+.tkh .tk-say.is-meta{font-size:12px}
+.tkh .tk-say.is-meta + .is-q{margin-top:16px}
+.tkh .tk-chips{margin-top:14px;gap:6px}
+.tkh .tk-chip{padding:8px 12px;font-size:13px}
+.tkh .tk-ans{margin-top:12px;font-size:13px}
+.tkh .tk-cards{margin-top:14px;gap:12px}
+.tkh .tk-card{padding:16px;border-radius:var(--r-card-sm)}
+.tkh .tk-meta{font-size:11px}
+.tkh .tk-title{font-size:16px}
+.tkh .tk-text,.tkh .tk-rows dd{font-size:13px}
+.tkh .tk-rows>div{grid-template-columns:1fr;gap:2px}
+.tkh .tk-rows dt{font-size:12px}
+.tkh .tk-links{font-size:13px}
+.tkh .tk-fig img{max-width:180px}
+.tkh .tk-more .tk-rows dd,.tkh .tk-more .tk-text{font-size:13px}
+.tk-jump{margin-top:12px;display:inline-flex;align-items:center;gap:.35rem;font-size:13px;font-weight:600;color:var(--accent);
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(177,95,44,.35)}
+.tk-jump::after{content:'\2193'}
+.tkh .tk-card > .tk-jump{display:flex}

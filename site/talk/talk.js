@@ -3,12 +3,19 @@
    show   : 고른 답에 맞는 내용 카드를 꺼내고, 이어서 world.more(「더 궁금한 게」)로 돌아온다.
             단, 직군(world.job)을 아직 안 물었으면 그 질문을 한 번 먼저 끼운다(세션 동안 기억)
    topics : 아직 안 본 주제만 칩으로 다시 묻는다
-   기록은 log.js(TalkLog)가 맡는다. Clarity 이벤트는 따로 그대로 부른다. */
+   기록은 log.js(TalkLog)가 맡는다. Clarity 이벤트는 따로 그대로 부른다.
+   그리는 자리: /talk/ 페이지는 불러오자마자 document.body에 그린다. 다른 페이지(국문 홈의 talk/home.js)는
+   script에 data-mount="manual"을 붙여 불러온 뒤 TalkUI.mount(상자, { base, jump, top })로 그 상자 안에 그린다.
+     base: talk/ 폴더 주소(world.json과 카드 상대 경로의 기준), jump(id): 카드가 온 사이트 구역으로 이동,
+     top(): 「처음부터」 때 문답 맨 위로 */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = id => document.getElementById(id);
+  const auto = document.currentScript?.dataset.mount !== 'manual';
+  function mount(root, opts = {}) {
+  const $ = id => root.querySelector('#' + id);
   const log = $('tkLog'), live = $('tkLive'), backBtn = $('tkBack'), restartBtn = $('tkRestart');
   const L = window.TalkLog;
+  const url = u => opts.base ? new URL(u, opts.base).href : u;
   let W = null;
   let seen = new Set();     // 이미 꺼낸 카드 id
   let hist = [];            // 답할 때마다 { turn, seen, nodeId } — 직전 질문으로 되돌리는 스택
@@ -35,14 +42,14 @@
     : href.includes('/demo/') ? 'demo'
     : href.includes('family-budget-lite') ? 'trial'
     : href === '../' ? 'full' : 'other';
-  const logLinks = (root, node) => root.addEventListener('click', e => {
+  const logLinks = (box, node) => box && box.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (a) L.send('link', typeof node === 'function' ? node(a) : node, linkKind(a.getAttribute('href')));
   });
 
   function link({ label, href }) {
     const a = el('a', null, label);
-    a.href = href;
+    a.href = url(href);
     if (/^https?:/.test(href) || href.startsWith('../deck') || href.startsWith('../demo')) {
       a.target = '_blank'; a.rel = 'noopener noreferrer';
       a.insertAdjacentHTML('beforeend', '<svg class="ic" aria-hidden="true"><use href="#i-arrup"/></svg>');
@@ -66,7 +73,7 @@
     if (c.media) {
       const f = el('figure', 'tk-fig');
       const img = el('img');
-      img.src = RM ? c.media.still : c.media.src;
+      img.src = url(RM ? c.media.still : c.media.src);
       img.alt = c.media.alt; img.loading = 'lazy'; img.decoding = 'async';
       f.append(img, el('figcaption', null, c.media.cap));
       host.append(f);
@@ -97,6 +104,14 @@
         scrollTo(more);
       });
       a.append(go, more);
+    }
+    /* 사이트 안에서 열렸을 때만: 카드 src의 첫 #구역이 이 페이지에 있으면 그리로 가는 버튼 */
+    const sec = opts.jump && (/#([\w-]+)/.exec(c.src || '') || [])[1];
+    if (sec && document.getElementById(sec)) {
+      const j = el('button', 'tk-jump', W.ui.jump.text);
+      j.type = 'button';
+      j.addEventListener('click', () => { track(nodeId, `jump_${id}`); L.send('link', nodeId, 'section_' + sec); opts.jump(sec); });
+      a.append(j);
     }
     logLinks(a, nodeId);
     return a;
@@ -200,21 +215,24 @@
     seen = new Set(); hist = []; path = []; ended = false;
     backBtn.disabled = true;
     go(W.start);
-    scrollTo(document.body);
+    if (opts.top) opts.top(); else scrollTo(document.body);
   }
 
-  fetch('world.json').then(r => r.json()).then(w => {
+  return fetch(url('world.json')).then(r => r.json()).then(w => {
     W = w;
     L.init(W.log_endpoint, () => ({ path: path.join('>'), entry: path[0] || '', role: L.role() }));
     backBtn.textContent = W.ui.back.text;
     restartBtn.textContent = W.ui.restart.text;
-    $('tkContact').textContent = W.ui.contact.text;
-    $('tkFull').textContent = W.ui.full.text;
+    if ($('tkContact')) $('tkContact').textContent = W.ui.contact.text;
+    if ($('tkFull')) $('tkFull').textContent = W.ui.full.text;
     $('tkNotice').textContent = W.ui.notice.text;
     backBtn.addEventListener('click', () => { track('bar', 'back'); back(); });
     restartBtn.addEventListener('click', () => { track('bar', 'restart'); restart(); });
-    logLinks(document.querySelector('.tk-bar'), 'bar');
-    logLinks(document.querySelector('.tk-end'), 'footer');
+    logLinks(root.querySelector('.tk-bar'), 'bar');
+    logLinks(root.querySelector('.tk-end'), 'footer');
     go(W.start);
   });
+  }
+  window.TalkUI = { mount };
+  if (auto) mount(document.body);
 })();

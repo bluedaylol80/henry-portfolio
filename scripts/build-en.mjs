@@ -30,6 +30,15 @@ const fail = (msg) => { console.error('빌드 실패: ' + msg); process.exit(1) 
 const dict = JSON.parse(readFileSync(DICT, 'utf8'))
 let html = readFileSync(SRC, 'utf8')
 
+/* ---------- 0. 국문 전용 구간 빼기: 홈의 대화형 봇 버튼(talk/home.js)은 EN 사본에 넣지 않는다 ---------- */
+{
+  const a = '<!-- talk-home -->', b = '<!-- /talk-home -->'
+  if (html.split(a).length !== 2 || html.split(b).length !== 2) fail('talk-home 구간 표시가 1쌍이 아니다')
+  const i = html.indexOf(a), j = html.indexOf(b) + b.length
+  if (j < i) fail('talk-home 구간 순서가 뒤집혔다')
+  html = html.slice(0, i) + html.slice(j).replace(/^\r?\n/, '')
+}
+
 /* ---------- 1. data-i18n 요소: 요소 범위 안에서만 치환 ----------
    태그 매칭은 정규식 없이 indexOf로만 훑는다(중첩 같은 이름 태그를 깊이로 센다). */
 function innerRange(s, gt, name) {
