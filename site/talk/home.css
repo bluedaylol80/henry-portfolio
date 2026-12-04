@@ -1,4 +1,4 @@
-/* 국문 홈의 떠 있는 「질문으로 둘러보기」 버튼과 창 — talk/home.js가 붙인다.
+/* 국문 홈의 첫 화면 선택 상자, 떠 있는 「채팅으로 묻기」 버튼과 창, 말풍선 — talk/home.js가 붙인다.
    토큰은 홈의 :root(--ink, --line, --surface, --r-*)를 그대로 쓴다. 창 안 문답 부품은 talk-ui.css.
    창 크기는 블로그 봇의 글 화면 창(폭 360, 아래에서 열림)을 따랐다. */
 .tkh{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:8px}
@@ -6,7 +6,6 @@
 .tkh-pill{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 18px;border-radius:var(--r-pill);
   background:var(--ink);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
   box-shadow:0 8px 24px rgba(10,10,10,.18);transition:transform .38s var(--e-hover)}
-.tkh-pill .ic{width:14px;height:14px;color:var(--accent-from)}
 .tkh-hide{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--bg);
   border:1px solid var(--line);color:rgba(17,17,17,.62);font-size:16px;line-height:1}
 .tkh.is-open .tkh-pill,.tkh.is-open .tkh-hide{display:none}
@@ -27,6 +26,31 @@
 .tkh-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 24px}
 .tkh-foot{padding:8px 16px 12px;border-top:1px solid var(--line)}
 .tkh-foot .tk-notice{margin:0;font-size:11px}
+
+/* 선택 상자가 떠 있는 동안은 구석 버튼을 숨긴다 */
+.tkh.is-gated{display:none}
+.tkh-bot{width:18px;height:18px;flex:none}
+
+/* 「전체 페이지 보기」 뒤 버튼 위 말풍선 — 8초 또는 누르면 사라진다 */
+.tkh-tip{position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:min(260px,calc(100vw - 32px));
+  padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 28px rgba(10,10,10,.16);
+  font-size:13px;line-height:1.55;color:var(--fg);cursor:pointer;animation:tkh-up .4s var(--e-rise) both}
+.tkh-tip::after{content:'';position:absolute;right:28px;bottom:-6px;width:10px;height:10px;background:var(--bg);
+  border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.tkh.is-open .tkh-tip{display:none}
+
+/* 첫 화면 선택 상자 — 홈의 pill 버튼을 그대로 쓴다 */
+.tkh-gate{margin:auto;padding:0;border:0;border-radius:var(--r-card);background:var(--bg);color:var(--fg);
+  width:min(26rem,calc(100vw - 40px));box-shadow:0 24px 64px rgba(10,10,10,.22);animation:tkh-up .45s var(--e-rise) both}
+.tkh-gate::backdrop{background:rgba(10,10,10,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tkh-gate-in{padding:2rem 1.75rem 1.75rem}
+.tkh-gate-t{font-size:1.25rem;font-weight:600;line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+.tkh-gate-btns{margin-top:1.5rem;display:flex;flex-direction:column;gap:.625rem}
+.tkh-gate .pill{display:block;width:100%}
+.tkh-gate .pill-in{width:100%;justify-content:center}
+.tkh-gate .pill:focus-visible{outline:none}
+.tkh-gate .pill:focus-visible .pill-in{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tkh-gate,.tkh-tip{animation:none}}
 
 /* 좁은 창에 맞춘 문답 부품 크기 — 창 폭은 화면 폭과 무관하게 360 안팎이라 px로 고정 */
 .tkh .tk-log{gap:24px;list-style:none;padding:0}   /* 홈에는 ol 목록 기호를 끄는 전역 규칙이 없다 */

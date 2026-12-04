@@ -24,6 +24,30 @@
       "text": "사이트에서 이 부분 보기",
       "draft": true
     },
+    "home_label": {
+      "text": "채팅으로 묻기",
+      "draft": true
+    },
+    "home_hide": {
+      "text": "채팅으로 묻기 버튼 숨기기",
+      "draft": true
+    },
+    "home_gate": {
+      "text": "안녕하세요. 어떻게 보시겠어요?",
+      "draft": true
+    },
+    "home_full": {
+      "text": "전체 페이지 보기",
+      "draft": true
+    },
+    "home_guide": {
+      "text": "채팅을 통해 가이드 받기",
+      "draft": true
+    },
+    "home_tip": {
+      "text": "보시다가 필요한 부분은 채팅으로 물어보세요. 해당 내용으로 안내해 드려요.",
+      "draft": true
+    },
     "you": {
       "text": "내 답",
       "draft": true

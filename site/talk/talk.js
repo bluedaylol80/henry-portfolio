@@ -5,7 +5,8 @@
    topics : 아직 안 본 주제만 칩으로 다시 묻는다
    기록은 log.js(TalkLog)가 맡는다. Clarity 이벤트는 따로 그대로 부른다.
    그리는 자리: /talk/ 페이지는 불러오자마자 document.body에 그린다. 다른 페이지(국문 홈의 talk/home.js)는
-   script에 data-mount="manual"을 붙여 불러온 뒤 TalkUI.mount(상자, { base, jump, top })로 그 상자 안에 그린다.
+   script에 data-mount="manual"을 붙여 불러온 뒤 TalkUI.mount(상자, { base, jump, top, world })로 그 상자 안에 그린다.
+     world: 이미 불러온 world.json 내용(없으면 base에서 불러온다)
      base: talk/ 폴더 주소(world.json과 카드 상대 경로의 기준), jump(id): 카드가 온 사이트 구역으로 이동,
      top(): 「처음부터」 때 문답 맨 위로 */
 (() => {
@@ -218,7 +219,7 @@
     if (opts.top) opts.top(); else scrollTo(document.body);
   }
 
-  return fetch(url('world.json')).then(r => r.json()).then(w => {
+  return (opts.world ? Promise.resolve(opts.world) : fetch(url('world.json')).then(r => r.json())).then(w => {
     W = w;
     L.init(W.log_endpoint, () => ({ path: path.join('>'), entry: path[0] || '', role: L.role() }));
     backBtn.textContent = W.ui.back.text;
