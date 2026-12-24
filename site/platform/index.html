@@ -540,7 +540,7 @@ h1,h2,h3,.case-t,.wdlg-t,.row-case,.method-flow p{text-wrap:balance}
 .wdlg-src a:focus-visible{border-color:rgba(17,17,17,.5);color:var(--fg)}
 @media (hover:hover) and (pointer:fine){.wdlg-src a:hover{border-color:rgba(17,17,17,.5);color:var(--fg)}}
 /* 근거 카드 — 칩 대신 Notion 페이지 상단 캡처를 보여준다(본부장 09-04: "Notion으로 가는 구조").
-   index.json 로드 실패(파일 프로토콜과 오프라인)면 위의 칩 목록이 그대로 남는다. */
+   evidence.json 로드 실패(파일 프로토콜과 오프라인)면 위의 칩 목록이 그대로 남는다. */
 .wdlg-src .ev-grid{margin-top:.875rem;display:grid;grid-template-columns:1fr;gap:.75rem}
 @media (min-width:640px){
   .wdlg-src .ev-grid{grid-template-columns:1fr 1fr}
@@ -1991,7 +1991,7 @@ if (wdlg && typeof wdlg.showModal === 'function'){
   }
   /* 근거와 과정(선택 필드 n) — 카드당 최대 4개. 새 탭 + rel=noopener noreferrer + 외부 아이콘.
      href는 id 하나로만 데이터에 두고 도메인은 NOTION_BASE가 붙인다.
-     기본은 Notion 페이지 상단 캡처를 쓴 근거 카드이고, evidence/index.json을 못 받으면 칩 목록이 남는다
+     기본은 Notion 페이지 상단 캡처를 쓴 근거 카드이고, platform/evidence.json을 못 받으면 칩 목록이 남는다
      (file:// 로 열었을 때가 그 경우다 — 판정 프로브가 여기에 해당한다). */
   /* 카드 상한 — 나이트워커가 대표 케이스 포함 5장이라 4로는 한 장이 화면에서 밀린다(WO-17). */
   const EV_MAX = 6;
@@ -2001,7 +2001,7 @@ if (wdlg && typeof wdlg.showModal === 'function'){
     evTried = true;
     /* file:// 은 CORS로 무조건 막힌다 — 실패시키면 콘솔에 오류만 남으므로 아예 부르지 않는다(칩 폴백). */
     if (typeof fetch !== 'function' || location.protocol === 'file:') return Promise.resolve(null);
-    return fetch(EVIDENCE_BASE + 'index.json')
+    return fetch('evidence.json')   // 비게임판 전용 문구, 그림은 EVIDENCE_BASE(../evidence/)에서
       .then(r => r.ok ? r.json() : null)
       .then(j => { evCache = j; return j; })
       .catch(() => null);
